@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed - Gift Co.</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-text">Gift Co.</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="products.html" class="nav-link">Products</a></li>
+                <li class="nav-item"><a href="index.html#services" class="nav-link">Services</a></li>
+                <li class="nav-item cart-link"><a href="checkout.html" class="nav-link"><span class="cart-icon">🛒</span> Cart (0)</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Success Section -->
+    <section class="success-section">
+        <div class="success-container">
+            <div class="success-icon">✓</div>
+            <h1>Order Placed Successfully!</h1>
+            <p class="success-subtitle">Thank you for your purchase</p>
+
+            <!-- Order Details Box -->
+            <div class="order-details-box">
+                <div class="detail-item">
+                    <span class="label">Tracking ID:</span>
+                    <span class="value tracking-id" id="tracking-id">ORD-XXXXXXXXXX</span>
+                    <button class="copy-btn" onclick="copyTrackingId()">Copy</button>
+                </div>
+
+                <hr>
+
+                <div class="detail-item">
+                    <span class="label">Order Amount:</span>
+                    <span class="value" id="order-amount">₹0</span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="label">Delivery Address:</span>
+                    <span class="value" id="delivery-address">-</span>
+                </div>
+
+                <div class="detail-item">
+                    <span class="label">Estimated Delivery:</span>
+                    <span class="value">3-5 business days</span>
+                </div>
+            </div>
+
+            <!-- Order Items -->
+            <div class="order-items-box">
+                <h3>Order Items</h3>
+                <div id="order-items-list">
+                    <!-- Items loaded dynamically -->
+                </div>
+            </div>
+
+            <!-- Next Steps -->
+            <div class="next-steps">
+                <h3>What's Next?</h3>
+                <ol>
+                    <li>We'll confirm your order shortly via email and SMS</li>
+                    <li>Your gift will be prepared and packed with care</li>
+                    <li>Track your order using your Tracking ID</li>
+                    <li>Receive your gift at your doorstep</li>
+                </ol>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="success-actions">
+                <a href="products.html" class="btn btn-secondary">Continue Shopping</a>
+                <a href="index.html" class="btn btn-primary">Back to Home</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Gift Co.</h4>
+                <p>Premium gifts for every moment</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="index.html#services">Services</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="https://instagram.com/yourprofile" target="_blank" class="social-icon">📷 Instagram</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Gift Co. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="products-data.js"></script>
+    <script src="script.js"></script>
+    <script>
+        function copyTrackingId() {
+            const trackingId = document.getElementById('tracking-id').textContent;
+            navigator.clipboard.writeText(trackingId).then(() => {
+                alert('Tracking ID copied to clipboard!');
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSuccessPage();
+        });
+
+        function loadSuccessPage() {
+            const orderData = sessionStorage.getItem('lastOrder');
+            if (!orderData) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            const order = JSON.parse(orderData);
+            document.getElementById('tracking-id').textContent = order.trackingId;
+            document.getElementById('order-amount').textContent = '₹' + order.totalAmount;
+            document.getElementById('delivery-address').textContent = 
+                order.address1 + ', ' + order.address2 + ', ' + order.city + ' - ' + order.pincode;
+
+            // Display order items
+            const itemsList = document.getElementById('order-items-list');
+            order.items.forEach(item => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'order-item-detail';
+                itemDiv.innerHTML = `
+                    <div class="item-name">${item.name}</div>
+                    <div class="item-meta">
+                        <span>Qty: ${item.quantity}</span>
+                        <span>₹${item.price * item.quantity}</span>
+                    </div>
+                `;
+                itemsList.appendChild(itemDiv);
+            });
+        }
+    </script>
+</body>
+</html>

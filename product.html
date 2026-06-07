@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="product-title">Product - Gift Co.</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-text">Gift Co.</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="products.html" class="nav-link">Products</a></li>
+                <li class="nav-item"><a href="index.html#services" class="nav-link">Services</a></li>
+                <li class="nav-item cart-link"><a href="checkout.html" class="nav-link"><span class="cart-icon">🛒</span> Cart (<span id="cart-count">0</span>)</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Product Details Section -->
+    <section class="product-detail">
+        <div class="product-container">
+            <!-- Product Images -->
+            <div class="product-images">
+                <div class="main-image">
+                    <img id="main-image" src="" alt="Product Image">
+                </div>
+                <div class="thumbnail-gallery" id="thumbnail-gallery">
+                    <!-- Thumbnails loaded dynamically -->
+                </div>
+            </div>
+
+            <!-- Product Information -->
+            <div class="product-info">
+                <h1 id="product-name"></h1>
+                <div class="product-price">
+                    <span class="price" id="product-price"></span>
+                </div>
+
+                <!-- Description -->
+                <div class="product-section">
+                    <h3>Description</h3>
+                    <p id="product-description"></p>
+                </div>
+
+                <!-- Features -->
+                <div class="product-section">
+                    <h3>Key Features</h3>
+                    <ul class="features-list" id="features-list">
+                        <!-- Features loaded dynamically -->
+                    </ul>
+                </div>
+
+                <!-- Add to Cart -->
+                <div class="product-action">
+                    <div class="quantity-selector">
+                        <button id="decrease-qty" class="qty-btn">−</button>
+                        <input type="number" id="quantity" value="1" min="1" readonly>
+                        <button id="increase-qty" class="qty-btn">+</button>
+                    </div>
+                    <button id="add-to-cart" class="add-to-cart-btn">Add to Cart</button>
+                </div>
+
+                <!-- Additional Details -->
+                <div class="product-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">SKU:</span>
+                        <span id="product-sku"></span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Availability:</span>
+                        <span class="in-stock">In Stock</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="related-products">
+        <h2>You Might Also Like</h2>
+        <div class="products-grid" id="related-products">
+            <!-- Related products loaded dynamically -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Gift Co.</h4>
+                <p>Premium gifts for every moment</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="index.html#services">Services</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="https://instagram.com/yourprofile" target="_blank" class="social-icon">📷 Instagram</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Gift Co. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="products-data.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id') || 1;
+            loadProductDetail(productId);
+            updateCartCount();
+        });
+    </script>
+</body>
+</html>

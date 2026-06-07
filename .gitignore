@@ -1,0 +1,43 @@
+# ============= ENVIRONMENT VARIABLES =============
+# Never commit credentials to git
+.env
+.env.local
+.env.*.local
+
+# ============= OS FILES =============
+.DS_Store
+Thumbs.db
+*.log
+*.swp
+*.swo
+
+# ============= NODE/NPM =============
+node_modules/
+npm-debug.log
+yarn-error.log
+package-lock.json
+
+# ============= IDE =============
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# ============= DEPENDENCIES =============
+/dist/
+/build/
+*.min.js
+*.min.css
+
+# ============= BACKUP FILES =============
+*.bak
+*.backup
+~*
+
+# ============= DATABASE =============
+# Don't commit local database files
+*.db
+*.sqlite
+
+# This file ensures that sensitive data (like .env with API keys)
+# is not accidentally uploaded to GitHub or shared publicly.
